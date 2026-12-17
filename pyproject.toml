@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omega-forge-code-nexus"
+version = "0.1.0"
+description = "Read-only Python import graphs and change-impact evidence"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+code-nexus = "code_nexus.__main__:main"
+
+[tool.setuptools]
+packages = ["code_nexus"]
