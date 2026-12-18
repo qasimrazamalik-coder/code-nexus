@@ -1,18 +1,23 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "omega-forge-code-nexus"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "Read-only Python import graphs and change-impact evidence"
 requires-python = ">=3.10"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0", "pydantic>=2,<3"]
 
 [project.scripts]
 code-nexus = "code_nexus.__main__:main"
+code-nexus-mcp = "code_nexus.mcp_server:main"
 
 [tool.setuptools]
 packages = ["code_nexus"]
