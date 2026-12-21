@@ -37,7 +37,7 @@ class Result(BaseModel):
     freshness: str
     incomplete: bool
 
-READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 
 def safe_key(key):
     return (0<len(key)<=240 and "\\" not in key and not key.startswith("/")

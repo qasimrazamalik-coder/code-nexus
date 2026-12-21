@@ -28,6 +28,12 @@ class StdioTest(unittest.IsolatedAsyncioTestCase):
         async with self.client() as client:
             tools=await client.list_tools()
             self.assertEqual({t.name for t in tools.tools},{"snapshot_summary","changed_file_impact"})
+            for tool in tools.tools:
+                self.assertIsNotNone(tool.annotations)
+                self.assertIs(tool.annotations.read_only_hint, True)
+                self.assertIs(tool.annotations.destructive_hint, False)
+                self.assertIs(tool.annotations.idempotent_hint, True)
+                self.assertIs(tool.annotations.open_world_hint, False)
             result=await client.call_tool("snapshot_summary",{})
             self.assertEqual(result.structured_content["files"],2)
             self.assertFalse(result.is_error)

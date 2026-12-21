@@ -16,8 +16,8 @@ dependencies = []
 mcp = ["mcp==2.3.0", "pydantic>=2,<3"]
 
 [project.scripts]
-code-nexus = "code_nexus.__main__:main"
-code-nexus-mcp = "code_nexus.mcp_server:main"
+omega-code-nexus = "code_nexus.__main__:main"
+omega-code-nexus-mcp = "code_nexus.mcp_server:main"
 
 [tool.setuptools]
 packages = ["code_nexus"]
